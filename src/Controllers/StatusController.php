@@ -23,8 +23,11 @@ class StatusController extends AbstractCloginController
         $actor = RequestUtil::getActor($request);
         $actor->assertRegistered();
 
-        $linked = $actor->loginProviders()->pluck('provider')->all();
-        $linked = array_map('strval', $linked);
+        if (! Providers::isConfigured($this->settings)) {
+            return new JsonResponse(['providers' => [], 'hasPassword' => $actor->password !== null && $actor->password !== '']);
+        }
+
+        $linked = array_map('strval', $actor->loginProviders()->pluck('provider')->all());
 
         $providers = [];
 
@@ -39,7 +42,6 @@ class StatusController extends AbstractCloginController
         return new JsonResponse([
             'providers' => $providers,
             'hasPassword' => $actor->password !== null && $actor->password !== '',
-            'lastLoginMethod' => count($linked) <= 1,
         ]);
     }
 }

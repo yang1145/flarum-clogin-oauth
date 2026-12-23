@@ -63,6 +63,21 @@ final class Providers
     }
 
     /**
+     * Nothing can work before an endpoint plus credentials exist.
+     */
+    public static function isConfigured(SettingsRepositoryInterface $settings): bool
+    {
+        $baseUrl = trim((string) $settings->get('clogin.base_url', ''));
+        $appId = trim((string) $settings->get('clogin.appid', ''));
+        $appKey = trim((string) $settings->get('clogin.appkey', ''));
+
+        return $baseUrl !== ''
+            && $appId !== ''
+            && $appKey !== ''
+            && preg_match('#^https?://#i', $baseUrl) === 1;
+    }
+
+    /**
      * @return list<string>
      */
     public static function enabled(SettingsRepositoryInterface $settings): array
@@ -80,6 +95,12 @@ final class Providers
      */
     public static function publicList(SettingsRepositoryInterface $settings): array
     {
+        // Nothing is shown in the forum before the admin filled in the endpoint
+        // and credentials; the buttons would only lead to an error page.
+        if (! self::isConfigured($settings)) {
+            return [];
+        }
+
         $list = [];
         $translator = resolve(\Flarum\Locale\Translator::class);
 

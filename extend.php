@@ -11,7 +11,7 @@ use Yang1145\Clogin\Controllers\UnlinkController;
 use Yang1145\Clogin\Providers;
 
 $settings = (new Extend\Settings())
-    ->default('clogin.base_url', 'https://auth.qimingidc.cn')
+    ->default('clogin.base_url', '')
     ->default('clogin.appid', '')
     ->default('clogin.appkey', '')
     ->default('clogin.auto_register', true)

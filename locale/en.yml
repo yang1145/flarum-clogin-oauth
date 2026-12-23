@@ -1,7 +1,7 @@
 yang1145-clogin-oauth:
   admin:
     base_url_label: Aggregator base URL
-    base_url_help: The root URL of your Clogin deployment. It must start with http:// or https://.
+    base_url_help: The root URL of your Clogin deployment, starting with http:// or https:// and without connect.php. While empty, no social login buttons are shown.
     appid_label: APPID
     appid_help: Handed out by the Clogin console when you create an app.
     appkey_label: APPKEY

@@ -13,7 +13,7 @@ const admin = new Extend.Admin()
       label: t('base_url_label'),
       help: t('base_url_help'),
       type: 'url',
-      placeholder: 'https://auth.qimingidc.cn',
+      placeholder: 'https://example.com',
     }),
     100
   )

@@ -22,6 +22,11 @@ export default class LinkedAccounts extends Component {
   }
 
   view() {
+    // Nothing to configure, nothing to show.
+    if (!this.loading && this.providers.length === 0) {
+      return null;
+    }
+
     return (
       <div className="CloginAccounts">
         <h3 className="CloginAccounts-heading">{app.translator.trans(`${EXT}.forum.accounts.heading`)}</h3>

@@ -1,9 +1,9 @@
 yang1145-clogin-oauth:
   admin:
     base_url_label: 聚合登录接口地址
-    base_url_help: Clogin 聚合登录平台的根地址，必须以 http:// 或 https:// 开头。
+    base_url_help: 你的 Clogin 部署根地址，必须以 http:// 或 https:// 开头，不要带 connect.php。留空时前台不显示第三方登录按钮。
     appid_label: APPID
-    appid_help: 在聚合登录平台控制台创建应用后获得。
+    appid_help: 在彩虹聚合登录系统控制台创建应用后获得。
     appkey_label: APPKEY
     appkey_help: 仅在服务器端使用，不会发送到浏览器。
     auto_register_label: 首次登录时自动注册
@@ -64,10 +64,10 @@ yang1145-clogin-oauth:
       state_expired: 登录已超时，请重新发起登录
       missing_code: 未收到登录授权码，请重新发起登录
       type_mismatch: 登录方式与发起时不一致，请重新发起登录
-      upstream_error: 聚合登录平台返回错误
-      invalid_response: 聚合登录平台返回的数据无法解析
-      missing_uid: 聚合登录平台未返回用户标识
-      network_error: 无法连接聚合登录平台，请稍后再试
+      upstream_error: 彩虹聚合登录系统返回错误
+      invalid_response: 彩虹聚合登录系统返回的数据无法解析
+      missing_uid: 彩虹聚合登录系统未返回用户标识
+      network_error: 无法连接彩虹聚合登录系统，请稍后再试
       session_unavailable: 会话不可用，请重新打开登录窗口
       signup_disabled: 管理员已关闭自动注册，请先注册账号并在设置页绑定
       not_logged_in: 绑定前请先登录

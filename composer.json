@@ -1,6 +1,6 @@
 {
   "name": "yang1145/flarum-clogin-oauth",
-  "description": "Log in to Flarum with Clogin (启明智联聚合登录) - QQ, WeChat, Alipay, Weibo, Douyin, Bilibili, Gitee, GitHub, Google and Microsoft.",
+  "description": "Log in to Flarum with Clogin, a generic aggregated OAuth login system: QQ, WeChat, Alipay, Weibo, Douyin, Bilibili, Gitee, GitHub, Google and Microsoft.",
   "keywords": [
     "flarum",
     "oauth",

@@ -1,6 +1,6 @@
 # Flarum Clogin OAuth
 
-为 **Flarum 2.x** 提供 [Clogin（启明智联）聚合登录](https://auth.qimingidc.cn/doc.php) 对接：QQ、微信、支付宝、微博、抖音、哔哩哔哩、Gitee、GitHub、Google、Microsoft 一键登录。
+为 **Flarum 2.x** 提供 Clogin（中文名：彩虹聚合登录系统）对接：QQ、微信、支付宝、微博、抖音、哔哩哔哩、Gitee、GitHub、Google、Microsoft 一键登录。Clogin 是一套通用的聚合登录系统，任何部署了该接口的站点都可以接入。
 
 需求与设计见 [docs/PRD.md](docs/PRD.md)。
 
@@ -54,17 +54,17 @@ php flarum cache:clear
 
 ## 配置
 
-1. 登录 Clogin 控制台创建应用，记下 APPID、APPKEY。
+1. 在彩虹聚合登录系统（Clogin）中创建应用，记下接口地址、APPID、APPKEY。
 2. Flarum 后台 → 扩展 → **Clogin OAuth**：
-   - **聚合登录接口地址**：默认 `https://auth.qimingidc.cn`，自建/换域时填你的地址（不带 `/connect.php`）。
+   - **聚合登录接口地址**：填你的 Clogin 部署根地址（不带 `/connect.php`），默认留空；留空时前台不会显示第三方登录按钮。
    - **APPID** / **APPKEY**：填入上一步的值。
    - 在十个登录方式开关里保留需要的方式（Google / Microsoft 默认关闭）。
    - **首次登录时自动注册**：默认开启。
    - **登录后保持登录状态**：默认开启。
    - **占位邮箱域名**：默认 `clogin.local`，可按需修改。
-3. 保存。打开论坛登录框即可看到按钮。
+3. 保存。地址与凭据齐全后，打开论坛登录框即可看到按钮。
 
-### Clogin 控制台侧
+### 彩虹聚合登录系统（Clogin）侧
 
 插件在每次登录时把回调地址生成为：
 
@@ -91,8 +91,8 @@ https://你的论坛域名/clogin/callback/<64位随机state>
 **点按钮后出现「登录会话已失效 / 登录校验失败」**
 说明回调回来时没有找到发起登录时写入的会话 `state`。常见原因：登录过程中换了域名（http/www）、浏览器禁用了 Cookie、会话被清理，或者回调 URL 被二次跳转/代理改写。请从同一个域名重新发起登录。
 
-**出现「聚合登录尚未配置完成」**
-后台的地址、APPID、APPKEY 至少有一项为空，或地址不是以 `http://` / `https://` 开头。
+**登录框里没有第三方登录按钮**
+后台的地址、APPID、APPKEY 至少有一项为空，或地址不是以 `http://` / `https://` 开头。填齐三项并保存后按钮才会出现；此时直接访问 `/clogin/login/{type}` 会得到「聚合登录尚未配置完成」提示页。
 
 **APPKEY 输入框里显示圆点**
 这是密码型输入框的正常表现，保存的值就是所填的明文，不会丢失。

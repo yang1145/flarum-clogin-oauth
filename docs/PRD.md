@@ -1,4 +1,4 @@
-# Flarum Clogin 聚合登录插件 PRD
+# Flarum Clogin（彩虹聚合登录系统）插件 PRD
 
 | 项目 | 内容 |
 | --- | --- |
@@ -6,13 +6,13 @@
 | 日期 | 2026-12-23 |
 | 状态 | 已确认，开发中 |
 | 目标平台 | Flarum 2.x（最低 2.0，PHP 8.3+） |
-| 参考文档 | https://auth.qimingidc.cn/doc.php（`{base_url}` 可替换为任意自建 Clogin 地址） |
+| 参考文档 | Clogin 开发文档：`{base_url}/doc.php`（`{base_url}` 由站点自行部署，可以是任意 Clogin 地址） |
 
 ---
 
 ## 1. 背景与问题
 
-Clogin 是一套聚合登录系统：站点只需对接它的一组 `connect.php` 接口，就能支持 QQ、微信、支付宝、微博、抖音、哔哩哔哩、Gitee、GitHub、Google、Microsoft 等第三方登录。
+Clogin（中文名：彩虹聚合登录系统）是一套通用的聚合登录系统：站点只需对接它的一组 `connect.php` 接口，就能支持 QQ、微信、支付宝、微博、抖音、哔哩哔哩、Gitee、GitHub、Google、Microsoft 等第三方登录。
 
 Flarum 2.x 原生只提供账号密码登录，没有与 Clogin 对接的官方插件；社区现有的 `cccyun/flarum-clogin-oauth` 只支持 Flarum 1.x，且：
 
@@ -66,7 +66,7 @@ Flarum 2.x 原生只提供账号密码登录，没有与 Clogin 对接的官方�
 | 游客 | 未登录，看到登录/注册弹窗 |
 | 普通用户 | 已登录，可在设置页管理绑定 |
 | 管理员 | 在后台扩展设置页配置插件 |
-| Clogin 平台 | 提供 `connect.php` 的聚合登录服务 |
+| 彩虹聚合登录系统 | 提供 `connect.php` 的聚合登录服务 |
 
 ### 4.2 场景
 
@@ -94,7 +94,7 @@ Flarum 2.x 原生只提供账号密码登录，没有与 Clogin 对接的官方�
 **S5 管理员配置**
 
 1. 进入 管理后台 › 扩展 › Clogin OAuth。
-2. 填写「聚合登录接口地址」（默认 `https://auth.qimingidc.cn`）、APPID、APPKEY，保存。
+2. 填写「聚合登录接口地址」（默认留空）、APPID、APPKEY，保存。
 3. 在「登录方式」里只保留需要的开关。
 
 ## 5. 功能需求
@@ -108,9 +108,10 @@ Flarum 2.x 原生只提供账号密码登录，没有与 Clogin 对接的官方�
 | FR-ADM-03 | 提供「首次登录时自动注册」开关，默认开启。关闭后无绑定记录的第三方身份被拒绝登录并提示先注册并绑定。 | P0 |
 | FR-ADM-04 | 提供「登录后保持登录状态」开关，默认开启。 | P1 |
 | FR-ADM-05 | 提供「占位邮箱域名」文本输入，默认 `clogin.local`，仅允许 `a-z0-9.-`。 | P1 |
-| FR-ADM-06 | 所有设置带默认值：`base_url` 默认 `https://auth.qimingidc.cn`，其余见 §9。 | P0 |
+| FR-ADM-06 | 所有设置带默认值：`base_url` 默认留空（未配置状态），其余见 §9。 | P0 |
+| FR-ADM-09 | 未配置时前台不展示第三方登录按钮（`cloginProviders` 为空数组），避免按钮必然报错。 | P0 |
 | FR-ADM-07 | 设置项登记在 Flarum 2.x 的 `Admin` 扩展器中，使其可被后台搜索索引到并支持重置。 | P1 |
-| FR-ADM-08 | 必填项缺失时，不产生未捕获异常：前台显示「尚未配置完成」提示页。 | P0 |
+| FR-ADM-08 | 必填项缺失时，不产生未捕获异常：前台隐藏第三方登录入口，直接访问路由则显示「尚未配置完成」提示页。 | P0 |
 
 ### 5.2 前台登录入口（FR-UI）
 
@@ -165,7 +166,7 @@ Flarum 2.x 原生只提供账号密码登录，没有与 Clogin 对接的官方�
 | 编号 | 需求 | 优先级 |
 | --- | --- | --- |
 | FR-ACCOUNT-01 | 设置页 `accountItems` 末尾加入「第三方账号」卡片；仅登录用户可见（由 SettingsPage 本身保证）。 | P0 |
-| FR-ACCOUNT-02 | `GET /clogin/status` 需登录，返回已启用方式列表（type、label、linked）、`hasPassword`、`lastLoginMethod`。 | P0 |
+| FR-ACCOUNT-02 | `GET /clogin/status` 需登录，返回已启用方式列表（type、label、linked）与 `hasPassword`；未配置时返回空列表。 | P0 |
 | FR-ACCOUNT-03 | 未绑定的方式显示「绑定」链接；已绑定的显示「解绑」按钮。 | P0 |
 | FR-ACCOUNT-04 | `bind` 流程：已登录用户的发起被标记为 bind；回调时若该 `(type, social_uid)` 已属于当前用户则提示已绑定，属于他人则拒绝，否则写入 `login_providers`。 | P0 |
 | FR-ACCOUNT-05 | `POST /clogin/unlink`：仅允许当前登录用户操作；删除自己的该方式绑定；未绑定返回 404 `not_linked`；未知方式 422 `unknown_provider`；若用户无密码且只有这一种登录方式则返回 409 `last_login_method`。 | P0 |
@@ -228,10 +229,11 @@ Flarum 2.x 原生只提供账号密码登录，没有与 Clogin 对接的官方�
     { "type": "qq", "label": "QQ", "linked": true },
     { "type": "wx", "label": "微信", "linked": false }
   ],
-  "hasPassword": true,
-  "lastLoginMethod": false
+  "hasPassword": true
 }
 ```
+
+未配置（地址/APPID/APPKEY 有缺）时返回 `{"providers":[],"hasPassword":…}`。
 
 `POST /clogin/unlink` 响应示例：成功 `200 {"ok":true,"type":"qq"}`；失败 `4xx {"ok":false,"reason":"not_linked"}`。
 
@@ -254,7 +256,7 @@ Flarum 2.x 原生只提供账号密码登录，没有与 Clogin 对接的官方�
 
 | 设置键 | 后台标签 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `clogin.base_url` | 聚合登录接口地址 | url | `https://auth.qimingidc.cn` |
+| `clogin.base_url` | 聚合登录接口地址 | url | 空（未配置，留空时前台隐藏按钮） |
 | `clogin.appid` | APPID | text | 空 |
 | `clogin.appkey` | APPKEY | password | 空 |
 | `clogin.auto_register` | 首次登录时自动注册 | boolean | 开 |
@@ -309,7 +311,7 @@ Flarum 2.x 原生只提供账号密码登录，没有与 Clogin 对接的官方�
 9. 解绑成功后该方式可以重新绑定；唯一登录方式且无密码时拒绝解绑。
 10. 任意浏览器开发者工具中的网络响应、HTML、JS、forum payload 均不含 APPKEY。
 11. 关闭某方式后，直接访问 `/clogin/login/{type}` 被拒绝。
-12. 未配置 APPID/APPKEY 时，点击按钮得到「尚未配置完成」错误页，而不是 500。
+12. 未配置（地址/APPID/APPKEY 有缺）时：登录弹窗与设置页都不出现第三方登录区域；直接访问 `/clogin/login/{type}` 得到「尚未配置完成」错误页而不是 500。
 
 ## 13. 风险、假设与待确认项
 

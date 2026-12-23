@@ -45,17 +45,13 @@ abstract class AbstractCloginController implements RequestHandlerInterface
 
     protected function client(): CloginClient
     {
+        if (! Providers::isConfigured($this->settings)) {
+            throw new CloginException('not_configured');
+        }
+
         $baseUrl = trim((string) $this->settings->get('clogin.base_url', ''));
         $appId = trim((string) $this->settings->get('clogin.appid', ''));
         $appKey = trim((string) $this->settings->get('clogin.appkey', ''));
-
-        if ($baseUrl === '' || $appId === '' || $appKey === '') {
-            throw new CloginException('not_configured');
-        }
-
-        if (preg_match('#^https?://#i', $baseUrl) !== 1) {
-            throw new CloginException('not_configured');
-        }
 
         return new CloginClient($baseUrl, $appId, $appKey);
     }
