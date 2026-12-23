@@ -1,0 +1,104 @@
+// Social login buttons shown in the login / sign-up modals.
+.CloginButtons {
+  margin-top: 16px;
+
+  &-divider {
+    display: flex;
+    align-items: center;
+    margin: 12px 0;
+    color: var(--muted-color, #8c8c8c);
+    font-size: 12px;
+
+    &::before,
+    &::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--control-bg, #e4e4e4);
+    }
+
+    > span {
+      padding: 0 10px;
+      white-space: nowrap;
+    }
+  }
+
+  &-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &-button {
+    flex: 1 1 auto;
+    text-align: center;
+    color: #fff !important;
+
+    &--qq {
+      background-color: #12b7f5 !important;
+    }
+
+    &--wx {
+      background-color: #07c160 !important;
+    }
+
+    &--alipay {
+      background-color: #1677ff !important;
+    }
+
+    &--sina {
+      background-color: #e6162d !important;
+    }
+
+    &--douyin {
+      background-color: #111111 !important;
+    }
+
+    &--bilibili {
+      background-color: #fb7299 !important;
+    }
+
+    &--gitee {
+      background-color: #c71d23 !important;
+    }
+
+    &--github {
+      background-color: #24292f !important;
+    }
+
+    &--google {
+      background-color: #db4437 !important;
+    }
+
+    &--microsoft {
+      background-color: #00a4ef !important;
+    }
+  }
+}
+
+// Third-party account list on the account settings page.
+.CloginAccounts {
+  &-heading {
+    margin: 20px 0 8px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  &-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+  }
+
+  &-item + &-item {
+    border-top: 1px solid var(--control-bg, #e4e4e4);
+  }
+}

@@ -1,41 +1,34 @@
 {
-  "name": "cccyun/flarum-clogin-oauth",
-  "description": "Allow users to log in with Clogin Oauth",
+  "name": "yang1145/flarum-clogin-oauth",
+  "description": "Log in to Flarum with Clogin (启明智联聚合登录) - QQ, WeChat, Alipay, Weibo, Douyin, Bilibili, Gitee, GitHub, Google and Microsoft.",
   "keywords": [
     "flarum",
-    "authentication",
-    "QQ",
-    "Wechat",
-    "Weibo"
+    "oauth",
+    "clogin",
+    "qq",
+    "wechat",
+    "alipay",
+    "sso"
   ],
   "type": "flarum-extension",
   "license": "MIT",
   "require": {
-    "flarum/core": "^1.0.0"
+    "flarum/core": "^2.0",
+    "php": "^8.3"
   },
-  "authors": [
-    {
-      "name": "caihong",
-      "email": "admin@cccyun.cc",
-      "role": "Developer"
-    }
-  ],
   "autoload": {
     "psr-4": {
-      "Cccyun\\Oauth\\": "src/"
+      "Yang1145\\Clogin\\": "src/"
     }
   },
   "extra": {
     "flarum-extension": {
-      "title": "Clogin Oauth",
+      "title": "Clogin OAuth",
       "icon": {
-        "name": "fas fa-user-check",
-        "backgroundColor": "#b984ff",
+        "name": "fas fa-right-to-bracket",
+        "backgroundColor": "#0f6fde",
         "color": "#fff"
       }
-    },
-    "flagrow": {
-      "discuss": ""
     }
   }
 }

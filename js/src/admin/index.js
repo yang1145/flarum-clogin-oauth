@@ -1,73 +1,8 @@
-import app from "flarum/app";
+import app from 'flarum/admin/app';
 
-import config from '../config';
+export { default as extend } from './extend';
 
-app.initializers.add(config.module.name, (app) => {
-
-  app.extensionData
-    .for(config.module.name)
-    .registerSetting(
-      {
-        setting: `${config.module.name}.appurl`,
-        label: app.translator.trans(
-          `${config.module.name}.admin.appurl_label`
-        ),
-        help: app.translator.trans(
-          `${config.module.name}.admin.appurl_help`
-        ),
-        type: "text",
-      },
-      30
-    )
-    .registerSetting(
-      {
-        setting: `${config.module.name}.appid`,
-        label: app.translator.trans(
-          `${config.module.name}.admin.appid_label`
-        ),
-        type: "text",
-      },
-      30
-    )
-    .registerSetting(
-      {
-        setting: `${config.module.name}.appkey`,
-        label: app.translator.trans(
-          `${config.module.name}.admin.appkey_label`
-        ),
-        type: "text",
-      },
-      30
-    )
-    .registerSetting(
-      {
-        setting: `${config.module.name}.openqq`,
-        label: app.translator.trans(
-          `${config.module.name}.admin.openqq_label`
-        ),
-        type: "boolean",
-      },
-      30
-    )
-    .registerSetting(
-      {
-        setting: `${config.module.name}.openwx`,
-        label: app.translator.trans(
-          `${config.module.name}.admin.openwx_label`
-        ),
-        type: "boolean",
-      },
-      30
-    )
-    .registerSetting(
-      {
-        setting: `${config.module.name}.opensina`,
-        label: app.translator.trans(
-          `${config.module.name}.admin.opensina_label`
-        ),
-        type: "boolean",
-      },
-      30
-    );
-  return;
+app.initializers.add('yang1145-clogin-oauth', () => {
+  // The settings themselves are registered declaratively in extend.js;
+  // there is no imperative admin logic so far.
 });

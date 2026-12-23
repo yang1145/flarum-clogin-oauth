@@ -1,0 +1,74 @@
+yang1145-clogin-oauth:
+  admin:
+    base_url_label: 聚合登录接口地址
+    base_url_help: Clogin 聚合登录平台的根地址，必须以 http:// 或 https:// 开头。
+    appid_label: APPID
+    appid_help: 在聚合登录平台控制台创建应用后获得。
+    appkey_label: APPKEY
+    appkey_help: 仅在服务器端使用，不会发送到浏览器。
+    auto_register_label: 首次登录时自动注册
+    auto_register_help: 关闭后只有已绑定的第三方账号可以登录，其余用户会被提示先注册并绑定。
+    remember_label: 登录后保持登录状态
+    remember_help: 与 Flarum 登录框的记住我选项一致；关闭则登录仅在当前浏览器会话内有效。
+    email_domain_label: 占位邮箱域名
+    email_domain_help: Clogin 不返回邮箱，自动注册时会生成形如 clogin-qq-xxxx@此域名 的占位邮箱。
+    providers:
+      qq: QQ 登录
+      wx: 微信登录
+      alipay: 支付宝登录
+      sina: 微博登录
+      douyin: 抖音登录
+      bilibili: 哔哩哔哩登录
+      google: 谷歌登录
+      microsoft: 微软登录
+      gitee: Gitee 登录
+      github: GitHub 登录
+
+  forum:
+    providers:
+      qq: QQ
+      wx: 微信
+      alipay: 支付宝
+      sina: 微博
+      douyin: 抖音
+      bilibili: 哔哩哔哩
+      google: 谷歌
+      microsoft: 微软
+      gitee: Gitee
+      github: GitHub
+
+    login:
+      or_text: 或使用第三方账号登录
+
+    accounts:
+      heading: 第三方账号
+      help: 绑定后可以直接使用对应平台的账号快速登录本站。
+      loading: 加载中…
+      bind_button: 绑定
+      unlink_button: 解绑
+      linked_message: 第三方账号绑定成功。
+      already_linked_message: 该第三方账号已绑定到当前用户。
+      errors:
+        general: 操作失败，请稍后再试。
+        not_linked: 该账号尚未绑定。
+        last_login_method: 这是您唯一的登录方式，无法解绑。请先设置密码。
+        unknown_provider: 不支持该登录方式。
+
+    errors:
+      back_button: 返回论坛
+      unknown_provider: 不支持该登录方式
+      provider_disabled: 该登录方式已被管理员关闭
+      not_configured: 聚合登录尚未配置完成，请联系管理员
+      state_missing: 登录会话已失效，请重新发起登录
+      state_mismatch: 登录校验失败，请重新发起登录
+      state_expired: 登录已超时，请重新发起登录
+      missing_code: 未收到登录授权码，请重新发起登录
+      type_mismatch: 登录方式与发起时不一致，请重新发起登录
+      upstream_error: 聚合登录平台返回错误
+      invalid_response: 聚合登录平台返回的数据无法解析
+      missing_uid: 聚合登录平台未返回用户标识
+      network_error: 无法连接聚合登录平台，请稍后再试
+      session_unavailable: 会话不可用，请重新打开登录窗口
+      signup_disabled: 管理员已关闭自动注册，请先注册账号并在设置页绑定
+      not_logged_in: 绑定前请先登录
+      already_bound_other: 该第三方账号已绑定其他用户

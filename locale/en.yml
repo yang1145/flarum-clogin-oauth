@@ -1,0 +1,74 @@
+yang1145-clogin-oauth:
+  admin:
+    base_url_label: Aggregator base URL
+    base_url_help: The root URL of your Clogin deployment. It must start with http:// or https://.
+    appid_label: APPID
+    appid_help: Handed out by the Clogin console when you create an app.
+    appkey_label: APPKEY
+    appkey_help: Only ever used server-side. It is never sent to the browser.
+    auto_register_label: Register on first login
+    auto_register_help: When disabled, only already linked accounts can log in; everyone else is asked to register and link first.
+    remember_label: Keep the user logged in
+    remember_help: Matches the remember me checkbox of Flarum's login form. When off, a login only lasts for the browser session.
+    email_domain_label: Placeholder email domain
+    email_domain_help: Clogin never returns an email address, so registrations get a placeholder like clogin-qq-xxxx@this-domain.
+    providers:
+      qq: QQ login
+      wx: WeChat login
+      alipay: Alipay login
+      sina: Weibo login
+      douyin: Douyin login
+      bilibili: Bilibili login
+      google: Google login
+      microsoft: Microsoft login
+      gitee: Gitee login
+      github: GitHub login
+
+  forum:
+    providers:
+      qq: QQ
+      wx: WeChat
+      alipay: Alipay
+      sina: Weibo
+      douyin: Douyin
+      bilibili: Bilibili
+      google: Google
+      microsoft: Microsoft
+      gitee: Gitee
+      github: GitHub
+
+    login:
+      or_text: Or continue with
+
+    accounts:
+      heading: Linked accounts
+      help: Once linked, you can use that platform to sign in to this forum directly.
+      loading: Loading…
+      bind_button: Link
+      unlink_button: Unlink
+      linked_message: Your account is now linked.
+      already_linked_message: That account is already linked to you.
+      errors:
+        general: Something went wrong. Please try again later.
+        not_linked: That account is not linked.
+        last_login_method: This is your only way to sign in, so it cannot be unlinked. Set a password first.
+        unknown_provider: That login method is not supported.
+
+    errors:
+      back_button: Back to the forum
+      unknown_provider: That login method is not supported.
+      provider_disabled: The administrator has disabled this login method.
+      not_configured: The aggregator login has not been configured yet. Please contact an administrator.
+      state_missing: Your login session expired. Please start again.
+      state_mismatch: Login validation failed. Please start again.
+      state_expired: Your login attempt timed out. Please start again.
+      missing_code: No authorization code arrived. Please start again.
+      type_mismatch: The login method changed mid-flow. Please start again.
+      upstream_error: The aggregator reported an error.
+      invalid_response: The aggregator returned data this extension cannot read.
+      missing_uid: The aggregator did not return a user identifier.
+      network_error: The aggregator could not be reached. Please try again later.
+      session_unavailable: No session available. Please reopen the login window.
+      signup_disabled: Automatic registration is disabled. Please register an account and link it on the settings page first.
+      not_logged_in: Please log in before linking an account.
+      already_bound_other: That third-party account is already linked to another user.

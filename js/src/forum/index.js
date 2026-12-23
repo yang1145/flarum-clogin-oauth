@@ -1,104 +1,58 @@
-import { extend } from "flarum/extend";
-import app from "flarum/app";
+import app from 'flarum/forum/app';
+import { extend } from 'flarum/common/extend';
+import SocialLoginButtons from './components/SocialLoginButtons';
+import LinkedAccounts from './components/LinkedAccounts';
 
-import SettingsPage from 'flarum/components/SettingsPage';
-import Application from './components/Application';
-import UnlinkModal from "./components/UnlinkModal";
+const EXT = 'yang1145-clogin-oauth';
 
-import LogInButtons from "flarum/components/LogInButtons";
-import LogInButton from './components/LogInButton';
-import Button from 'flarum/components/Button';
+app.initializers.add(EXT, () => {
+  const providers = () => app.forum.attribute('cloginProviders') || [];
 
-import config from '../config';
+  // Binding an account is a full-page round trip, so the result arrives as a
+  // query flag on the page the visitor is sent back to.
+  const linked = new URLSearchParams(window.location.search).get('clogin_link');
 
-app.initializers.add(config.module.name, () => {
-  extend(LogInButtons.prototype, "items", function (items) {
+  if (linked) {
+    const params = new URLSearchParams(window.location.search);
+    params.delete('clogin_link');
+    const search = params.toString();
 
-    if(app.forum.data.attributes['oauth_openqq'] == '1'){
-      items.add("qq",
-        <LogInButton className="Button LogInButton--QQ" icon="fab fa-qq" path="/api/oauth/login?type=qq">
-          {app.translator.trans(`${config.module.name}.forum.with_qq_button`)}
-        </LogInButton>
-      );
-    }
+    window.history.replaceState(
+      {},
+      '',
+      window.location.pathname + (search ? `?${search}` : '') + window.location.hash
+    );
 
-    if(app.forum.data.attributes['oauth_openwx'] == '1'){
-      items.add("wx",
-        <LogInButton className="Button LogInButton--WX" icon="fab fa-weixin" path="/api/oauth/login?type=wx">
-          {app.translator.trans(`${config.module.name}.forum.with_wx_button`)}
-        </LogInButton>
-      );
-    }
+    app.alerts.show(
+      { type: 'success' },
+      app.translator.trans(
+        linked === 'already' ? `${EXT}.forum.accounts.already_linked_message` : `${EXT}.forum.accounts.linked_message`
+      )
+    );
+  }
 
-    if(app.forum.data.attributes['oauth_opensina'] == '1'){
-      items.add("sina",
-        <LogInButton className="Button LogInButton--WB" icon="fab fa-weibo" path="/api/oauth/login?type=sina">
-          {app.translator.trans(`${config.module.name}.forum.with_sina_button`)}
-        </LogInButton>
-      );
-    }
-
-    return
-        
+  // The login and sign-up modals are lazy-loaded chunks in Flarum 2.x, so their
+  // prototypes can only be extended once the module has been fetched.
+  import('flarum/forum/components/LogInModal').then(({ default: LogInModal }) => {
+    extend(LogInModal.prototype, 'fields', function (items) {
+      if (providers().length > 0) {
+        items.add('clogin', <SocialLoginButtons />, -20);
+      }
+    });
   });
 
-  extend(SettingsPage.prototype, 'accountItems', (items) => {
-
-    if(app.forum.data.attributes['oauth_openqq'] == '1'){
-      var is_qq_linked = app.session.user.data.attributes.is_qq_linked;
-      if(is_qq_linked){
-        items.add(`linkqq`,
-          <Button className="Button Button--danger" icon="fab fa-qq"
-          path="/api/oauth/link?type=qq" onclick={() => app.modal.show(UnlinkModal, {type: 'qq'})}>
-              {app.translator.trans(`${config.module.name}.forum.modals.unlink_qq`)}
-          </Button>
-        );
-      }else{
-        items.add("linkqq",
-          <LogInButton className="Button LogInButton--QQ" style="display: inline-block;" icon="fab fa-qq" path="/api/oauth/link?type=qq">
-            {app.translator.trans(`${config.module.name}.forum.modals.link_qq`)}
-          </LogInButton>
-        );
+  import('flarum/forum/components/SignUpModal').then(({ default: SignUpModal }) => {
+    extend(SignUpModal.prototype, 'fields', function (items) {
+      if (providers().length > 0) {
+        items.add('clogin', <SocialLoginButtons />, -20);
       }
-    }
+    });
+  });
 
-    if(app.forum.data.attributes['oauth_openwx'] == '1'){
-      var is_wx_linked = app.session.user.data.attributes.is_wx_linked;
-      if(is_wx_linked){
-        items.add(`linkwx`,
-          <Button className="Button Button--danger" icon="fab fa-weixin"
-          path="/api/oauth/link?type=wx" onclick={() => app.modal.show(UnlinkModal, {type: 'wx'})}>
-              {app.translator.trans(`${config.module.name}.forum.modals.unlink_wx`)}
-          </Button>
-        );
-      }else{
-        items.add("linkwx",
-          <LogInButton className="Button LogInButton--WX" style="display: inline-block;" icon="fab fa-weixin" path="/api/oauth/link?type=wx">
-            {app.translator.trans(`${config.module.name}.forum.modals.link_wx`)}
-          </LogInButton>
-        );
-      }
-    }
-
-    if(app.forum.data.attributes['oauth_opensina'] == '1'){
-      var is_sina_linked = app.session.user.data.attributes.is_sina_linked;
-      if(is_sina_linked){
-        items.add(`linksina`,
-          <Button className="Button Button--danger" icon="fab fa-weibo"
-          path="/api/oauth/link?type=sina" onclick={() => app.modal.show(UnlinkModal, {type: 'sina'})}>
-              {app.translator.trans(`${config.module.name}.forum.modals.unlink_sina`)}
-          </Button>
-        );
-      }else{
-        items.add("linksina",
-          <LogInButton className="Button LogInButton--WB" style="display: inline-block;" icon="fab fa-weibo" path="/api/oauth/link?type=sina">
-            {app.translator.trans(`${config.module.name}.forum.modals.link_sina`)}
-          </LogInButton>
-        );
-      }
-    }
-
+  // SettingsPage lives in a lazy chunk as well, so it is resolved the same way.
+  import('flarum/forum/components/SettingsPage').then(({ default: SettingsPage }) => {
+    extend(SettingsPage.prototype, 'accountItems', function (items) {
+      items.add('clogin', <LinkedAccounts />, 10);
+    });
+  });
 });
-});
-
-app.oauth = new Application();
